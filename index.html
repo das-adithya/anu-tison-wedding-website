@@ -17,6 +17,28 @@
       content="With grateful hearts, we invite you to celebrate our Maduram Veppu on 16 January 2027 at 7:00 PM."
     />
     <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://YOUR-WEBSITE-DOMAIN/anu-tison-couple.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Anu Paily and Tison Titus smiling together"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Anu Paily &amp; Tison Titus | Maduram Veppu"
+    />
+    <meta
+      name="twitter:description"
+      content="With grateful hearts, we invite you to celebrate our Maduram Veppu on 16 January 2027 at 7:00 PM."
+    />
+    <meta
+      name="twitter:image"
+      content="https://YOUR-WEBSITE-DOMAIN/anu-tison-couple.png"
+    />
     <title>Anu Paily &amp; Tison Titus | Maduram Veppu</title>
     <style>
       :root {
@@ -43,6 +65,7 @@
         font-family: Georgia, "Times New Roman", serif;
         line-height: 1.7;
         overflow-wrap: break-word;
+        overflow-x: hidden;
       }
       a {
         color: inherit;
@@ -683,6 +706,20 @@
           max-width: 100%;
         }
       }
+      @media (max-width: 360px) {
+        .wrap {
+          width: min(100% - 20px, 1000px);
+        }
+        .names {
+          font-size: clamp(34px, 10vw, 40px);
+        }
+        .date-line {
+          letter-spacing: 0.08em;
+        }
+        .unit {
+          min-width: calc(50% - 6px);
+        }
+      }
       @media (prefers-reduced-motion: reduce) {
         html {
           scroll-behavior: auto;
@@ -832,16 +869,18 @@
             you for being part of our lives and our story.
           </p>
           <div class="actions">
-            ><button class="button" id="shareButton" type="button">
+            <button class="button" id="shareButton" type="button">
               Share invitation</button
-            ><a
-              class="button"
-              id="calendarButton"
-              href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Maduram%20Veppu%20%E2%80%94%20Anu%20Paily%20%26%20Tison%20Titus&amp;dates=20270117%2F20270118&amp;details=Maduram%20Veppu%20celebration%20for%20Anu%20Paily%20and%20Tison%20Titus.%20The%20map%20pin%20is%20at%20Vattayi%20Waterfalls%2C%20about%205%20minutes%20walk%20from%20the%20venue.&amp;location=Vattayi%2C%20Avalumthadathil%2C%20Kundukad%20P.O.%2C%20Thrissur%2C%20Kerala"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Add to Google Calendar</a
             >
+            <a
+  class="button"
+  id="calendarButton"
+  href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Maduram%20Veppu%20%E2%80%94%20Anu%20Paily%20%26%20Tison%20Titus&dates=20270116T190000%2F20270116T200000&ctz=Asia%2FKolkata&details=Maduram%20Veppu%20celebration%20for%20Anu%20Paily%20and%20Tison%20Titus.&location=Vattayi%2C%20Avalumthadathil%2C%20Kundukad%20P.O.%2C%20Thrissur%2C%20Kerala"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  Add to Google Calendar
+</a>
           </div>
           <p id="shareStatus" class="note" role="status" aria-live="polite"></p>
         </div>
