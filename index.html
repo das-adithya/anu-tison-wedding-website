@@ -808,6 +808,9 @@
       .music-toggle.off::after { content: ""; position: absolute; left: 9px; right: 9px; top: 50%; height: 3px; background: #ecd9a3; transform: rotate(-45deg); }
       .music-toggle:not(.off) { animation: music-pulse 1.6s ease-out infinite; }
       @keyframes music-pulse { from { box-shadow: 0 0 0 0 #ecd9a3aa; } to { box-shadow: 0 0 0 12px #ecd9a300; } }
+      /* Subtle frosted-glass music button */
+      .music-toggle, .music-toggle.off, .music-toggle.off:hover, .music-toggle:not(.off) { width: 40px; height: 40px; font-size: 18px; animation: none; box-shadow: none; color: #fff; background: #17263c40; border: 1px solid #ffffff55; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+      .music-toggle.off::after { left: 8px; right: 8px; height: 2px; background: #fff; }
     </style>
   </head>
   <body>
