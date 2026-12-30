@@ -790,12 +790,24 @@
       main .section p { color: #3d434d; }
       .footer { background: rgba(247, 244, 236, 0.75); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); margin-top: 24px; }
       .music-toggle { position: fixed; right: 14px; bottom: 14px; z-index: 20; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #ffffffaa; background: #17263cd9; color: #ecd9a3; font-size: 22px; cursor: pointer; }
-      .song-box iframe { position: fixed; right: 14px; bottom: 72px; z-index: 20; width: 220px; height: 200px; border: 0; border-radius: 14px; box-shadow: 0 8px 30px #0006; }
+      .cover { position: fixed; inset: 0; z-index: 50; background: #17263c; color: #fff; text-align: center; }
+      .cover img { position: absolute; inset: 0 0 auto; width: 100%; height: 76%; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); object-fit: cover; object-position: 61% 30%; }
+      .cover-text { position: absolute; inset: auto 0 0; padding: 140px 16px 48px; background: linear-gradient(transparent, #17263ce6 45%, #17263c); }
+      .cover-names { font-family: "GV", Georgia, serif; font-size: 52px; line-height: 1.2; }
+      .cover .button { display: block; margin: 18px auto 0; min-height: 48px; padding: 14px 28px; background: #ecd9a3; border-color: #ecd9a3; color: #17263c; }
       .music-toggle.off { opacity: 0.8; }
     </style>
   </head>
   <body>
-    <div class="song-box" id="songBox"></div>
+    <audio id="song" src="song.mp3" preload="auto" loop></audio>
+    <div class="cover" id="cover">
+      <img id="coverPhoto" alt="" />
+      <div class="cover-text">
+        <div class="cover-names">Anu &amp; Tison</div>
+        <div>Maduram Veppu · 16 January 2027</div>
+        <button class="button" id="openButton" type="button">Open Invitation</button>
+      </div>
+    </div>
     <div class="backdrop" id="backdrop" aria-hidden="true"></div>
     <button class="music-toggle off" id="musicToggle" type="button" aria-label="Play music" aria-pressed="false">♫</button>
     <header class="hero" id="top">
@@ -1086,23 +1098,30 @@
       document.getElementById("backdrop").style.backgroundImage =
         `url("${document.querySelector(".couple-photo").src}")`;
 
-      // The song plays in YouTube's own player, opened and closed by the music button.
+      // Cover screen: one tap opens the invitation and starts the song.
       (() => {
         const toggle = document.getElementById("musicToggle");
-        const box = document.getElementById("songBox");
-        toggle.addEventListener("click", () => {
-          const open = !box.firstChild;
-          if (open) {
-            const player = document.createElement("iframe");
-            player.src = "https://www.youtube.com/embed/FSqNp2F5YRo?autoplay=1&playsinline=1&loop=1&playlist=FSqNp2F5YRo";
-            player.title = "Invitation song";
-            player.allow = "autoplay; encrypted-media";
-            player.referrerPolicy = "strict-origin-when-cross-origin";
-            box.appendChild(player);
-          } else box.replaceChildren();
-          toggle.classList.toggle("off", !open);
-          toggle.setAttribute("aria-pressed", String(open));
-          toggle.setAttribute("aria-label", open ? "Stop music" : "Play music");
+        const song = document.getElementById("song");
+        const cover = document.getElementById("cover");
+        document.getElementById("coverPhoto").src = document.querySelector(".couple-photo").src;
+        document.body.style.overflow = "hidden";
+        function show() {
+          const on = !song.paused;
+          toggle.classList.toggle("off", !on);
+          toggle.setAttribute("aria-pressed", String(on));
+          toggle.setAttribute("aria-label", on ? "Pause music" : "Play music");
+        }
+        song.addEventListener("play", show);
+        song.addEventListener("pause", show);
+        const play = () => song.play().catch(show);
+        document.getElementById("openButton").addEventListener("click", () => {
+          play();
+          cover.remove();
+          document.body.style.overflow = "";
+        });
+        toggle.addEventListener("click", () => (song.paused ? play() : song.pause()));
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) song.pause();
         });
       })();
     </script>
